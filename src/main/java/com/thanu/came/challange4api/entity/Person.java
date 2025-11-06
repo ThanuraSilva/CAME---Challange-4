@@ -16,5 +16,5 @@ public class Person {
     private String name;
     private String language;
     private String bio;
-    private String version;
+    private Double version;
 }
