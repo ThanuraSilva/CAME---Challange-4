@@ -27,7 +27,7 @@ Maps each element to:
 #### Uses WebClient (non-blocking HTTP client)
 #### Inserts into MySQL using Spring Data JPA
 #### DB configuration is NOT hard-coded — loaded via application.properties or environment variables
-#### Handles errors (network, DB, invalid JSON)
+#### Handles errors (network)
 
 ### Prerequisites
 * Java 17+
