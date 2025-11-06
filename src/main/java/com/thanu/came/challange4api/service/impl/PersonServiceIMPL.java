@@ -37,8 +37,12 @@ public class PersonServiceIMPL implements PersonService {
         }
         return getAllPersonsFromDB(personDetails);
     }
-    private List<PersonDTO> getAllPersonsFromDB(List<PersonDTO> personDTO) {
-       personDTO.forEach(personDao.save(conversionUtil::toPersonEntity));
+    private List<PersonDTO> getAllPersonsFromDB(List<PersonDTO> personDTOList) {
+        System.out.println(personDTOList);
+//       personDTOList.forEach(personDao.save(conversionUtil::toPersonEntity));
+       for (PersonDTO personDTO : personDTOList) {
+           personDao.save(conversionUtil.toPersonEntity(personDTO));
+       }
        return conversionUtil.getAllPersonsDTOList(personDao.findAll());
     }
 }

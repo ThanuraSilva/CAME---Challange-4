@@ -6,6 +6,7 @@ import com.thanu.came.challange4api.exceptions.DataNotFoundException;
 import com.thanu.came.challange4api.service.PersonService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +21,7 @@ public class PersonController {
 
     private final PersonService  personService;
 
-    @GetMapping
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<PersonDTO>> getPersonsDetails(){
       try {
           return ResponseEntity.ok(personService.getAllPersons());
