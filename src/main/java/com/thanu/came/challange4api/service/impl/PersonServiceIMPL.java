@@ -23,7 +23,6 @@ public class PersonServiceIMPL implements PersonService {
     private final PersonDao personDao;
     private final ConversionUtil conversionUtil;
 
-
     @Override
     public List<PersonDTO> getAllPersons() throws DataNotFoundException {
         var personDetails = webClient.get()
@@ -38,11 +37,13 @@ public class PersonServiceIMPL implements PersonService {
         return getAllPersonsFromDB(personDetails);
     }
     private List<PersonDTO> getAllPersonsFromDB(List<PersonDTO> personDTOList) {
-        System.out.println(personDTOList);
-//       personDTOList.forEach(personDao.save(conversionUtil::toPersonEntity));
+        System.out.println("Fetched "+personDTOList.size()+ " Records");
        for (PersonDTO personDTO : personDTOList) {
            personDao.save(conversionUtil.toPersonEntity(personDTO));
        }
-       return conversionUtil.getAllPersonsDTOList(personDao.findAll());
+        System.out.println("Saved "+personDTOList.size()+ " Records to the DB");
+        var allPersons = personDao.findAll();
+        System.out.println("Get "+allPersons.size()+" records from the DB");
+        return conversionUtil.getAllPersonsDTOList(allPersons);
     }
 }
