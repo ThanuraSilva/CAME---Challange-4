@@ -11,7 +11,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-public class Utility {
+public class ConversionUtil {
     private final ModelMapper modelMapper;
 
     // Person
